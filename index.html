@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>環境檢測查核系統</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>環境檢測查核系統</h1>
+            </div>
+            <div class="breadcrumb">
+                <span>環境檢測查核系統</span> / <span id="current-step-title">基本資料</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <!-- 步驟進度條 -->
+            <div class="stepper">
+                <div class="step active" data-step="1" onclick="goToStep(1)">
+                    <div class="step-number">1</div>
+                    <div class="step-title">基本資料</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-title">查核資料</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-title">總表</div>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-title">意見結果</div>
+                </div>
+            </div>
+
+            <!-- 步驟內容區域 -->
+            <div class="step-content">
+                <!-- 步驟1：基本資料 -->
+                <section id="step-1" class="step-page active">
+                    <div class="card">
+                        <h2>基本資料</h2>
+                        <form id="basic-info-form">
+                            <div class="form-group">
+                                <label>查核樣態</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="inspection-type" value="inspection-record" checked>
+                                        <span>查核紀錄表</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="inspection-type" value="on-site-record">
+                                        <span>現場查核紀錄表</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>案件來源 <span class="required">*</span></label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="case-source" value="public-report" checked>
+                                        <span>民眾檢舉</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="case-source" value="department-report">
+                                        <span>業務處或其他單位反應</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="case-source" value="other" id="other-source-radio">
+                                        <span>其他</span>
+                                    </label>
+                                </div>
+                                <div id="other-source-input" class="conditional-input" style="display: none;">
+                                    <input type="text" placeholder="請說明其他來源...">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>查核時間起迄 <span class="required">*</span></label>
+                                <div class="date-range">
+                                    <input type="date" id="inspection-date-start" max="" required>
+                                    <span>至</span>
+                                    <input type="date" id="inspection-date-end" max="" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>檢測機構名稱 <span class="required">*</span></label>
+                                <select id="institution-name" required>
+                                    <option value="">請選擇檢測機構</option>
+                                    <option value="inst-1">台灣檢測科技股份有限公司</option>
+                                    <option value="inst-2">環境檢驗測定股份有限公司</option>
+                                    <option value="inst-3">全國公證檢驗股份有限公司</option>
+                                    <option value="inst-4">台灣檢驗科技股份有限公司</option>
+                                    <option value="inst-5">環虹錕騰科技股份有限公司</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>查核人員 <span class="required">*</span></label>
+                                <div class="multi-select">
+                                    <select id="inspectors" multiple required>
+                                        <option value="inspector-1">王大明</option>
+                                        <option value="inspector-2">李小華</option>
+                                        <option value="inspector-3">張志偉</option>
+                                        <option value="inspector-4">陳美玲</option>
+                                        <option value="inspector-5">林建國</option>
+                                        <option value="inspector-6">黃雅芳</option>
+                                        <option value="inspector-7">吳俊傑</option>
+                                        <option value="inspector-8">許淑芬</option>
+                                    </select>
+                                    <div class="selected-items" id="selected-inspectors"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>檢驗室許可類別 <span class="required">*</span></label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="air">
+                                        <span>空氣</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="water">
+                                        <span>水質</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="waste">
+                                        <span>廢棄物</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="soil">
+                                        <span>土壤</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="noise">
+                                        <span>噪音振動</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="drinking-water">
+                                        <span>飲用水</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="underground-water">
+                                        <span>地下水</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="sediment">
+                                        <span>底泥</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="toxic">
+                                        <span>毒性物質</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="odor">
+                                        <span>異味</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="microbiology">
+                                        <span>微生物</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="lab-type" value="radiation">
+                                        <span>放射性物質</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn primary" onclick="validateAndGoToStep(2)">儲存並下一步</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 步驟2：查核資料 -->
+                <section id="step-2" class="step-page">
+                    <div class="card">
+                        <h2>查核資料</h2>
+                        <form id="inspection-form">
+                            <div class="form-group">
+                                <label>查核類別 <span class="required">*</span></label>
+                                <select id="inspection-category" multiple required>
+                                    <option value="category-1">人員配置及專業能力</option>
+                                    <option value="category-2">檢測設施及環境</option>
+                                    <option value="category-3">檢測方法及品保品管作業</option>
+                                    <option value="category-4">檢測報告簽署及紀錄</option>
+                                    <option value="category-5">量測追溯及不確定度評估</option>
+                                    <option value="category-6">檢測業務接洽及委託</option>
+                                    <option value="category-7">檢測樣品管理</option>
+                                    <option value="category-8">檢測數據處理及資訊管理</option>
+                                    <option value="category-9">檢測儀器設備管理及維護</option>
+                                    <option value="category-10">文件管理</option>
+                                    <option value="category-11">其他</option>
+                                </select>
+                                <div class="selected-items" id="selected-categories"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>查核方法 <span class="required">*</span></label>
+                                <textarea id="inspection-method" rows="4" maxlength="300" required placeholder="請描述查核方法（300字內）"></textarea>
+                                <div class="char-count"><span id="method-char-count">0</span>/300</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>查核項目 <span class="required">*</span></label>
+                                <textarea id="inspection-item" rows="4" maxlength="300" required placeholder="請描述查核項目（300字內）"></textarea>
+                                <div class="char-count"><span id="item-char-count">0</span>/300</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>缺失意見 <span class="required">*</span></label>
+                                <textarea id="deficiency-opinion" rows="6" maxlength="500" required placeholder="請描述缺失意見（500字內）"></textarea>
+                                <div class="char-count"><span id="opinion-char-count">0</span>/500</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>佐證資料 <span class="required">*</span></label>
+                                <div class="file-upload">
+                                    <input type="file" id="evidence-upload" accept="image/jpeg, image/png" hidden>
+                                    <button type="button" class="btn secondary upload-btn" onclick="document.getElementById('evidence-upload').click()">
+                                        <i class="fas fa-upload"></i> 上傳圖片
+                                    </button>
+                                    <span class="file-info">限 JPEG/PNG 格式，檔案大小 ≦ 5 MB</span>
+                                    <div class="preview-container" id="image-preview" style="display: none;">
+                                        <img id="preview-image" src="" alt="預覽圖">
+                                        <button type="button" class="remove-btn" onclick="removeImage()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn secondary" onclick="resetInspectionForm()">新增</button>
+                                <button type="button" class="btn primary" onclick="addInspectionItem()">儲存項目</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="inspection-items-container">
+                        <!-- 已新增的查核項目會顯示在這裡 -->
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn secondary" onclick="goToStep(1)">返回上一步</button>
+                        <button type="button" class="btn primary" onclick="validateAndGoToStep(3)">下一步</button>
+                    </div>
+                </section>
+
+                <!-- 步驟3：總表 -->
+                <section id="step-3" class="step-page">
+                    <div class="card">
+                        <h2>查核項目總表</h2>
+                        <div class="table-toolbar">
+                            <button type="button" class="btn secondary" onclick="exportToPDF()">
+                                <i class="fas fa-file-pdf"></i> PDF 匯出
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table id="summary-table">
+                                <thead>
+                                    <tr>
+                                        <th width="3%">#</th>
+                                        <th width="12%">查核類別</th>
+                                        <th width="15%">查核方法</th>
+                                        <th width="15%">缺失項目</th>
+                                        <th width="20%">缺失意見</th>
+                                        <th width="10%">缺失分類</th>
+                                        <th width="10%">查核人員</th>
+                                        <th width="8%">佐證</th>
+                                        <th width="7%">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="summary-table-body">
+                                    <!-- 總表資料會動態生成 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn secondary" onclick="goToStep(2)">返回上一步</button>
+                        <button type="button" class="btn primary" onclick="goToStep(4)">下一步</button>
+                    </div>
+                </section>
+
+                <!-- 步驟4：意見結果 -->
+                <section id="step-4" class="step-page">
+                    <div class="card">
+                        <h2>意見結果</h2>
+                        <form id="result-form">
+                            <div class="form-group">
+                                <label>陳述發文日期 <span class="required">*</span></label>
+                                <input type="date" id="statement-date" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>陳述期限 <span class="required">*</span></label>
+                                <input type="date" id="statement-deadline" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>陳述發文文號 <span class="required">*</span></label>
+                                <input type="text" id="statement-document-number" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>是否陳述 <span class="required">*</span></label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="has-statement" value="yes" checked>
+                                        <span>是</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="has-statement" value="no">
+                                        <span>否</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn primary" onclick="completeProcess()">完成</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn secondary" onclick="goToStep(3)">返回上一步</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 成功頁面 -->
+    <div id="success-page" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>查核報告已完成</h2>
+            <p>報表編號：<span id="report-number"></span></p>
+            <div class="form-actions">
+                <button type="button" class="btn primary" onclick="window.location.reload()">返回首頁</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 浮動儲存按鈕 -->
+    <div class="floating-save">
+        <button type="button" class="btn secondary" onclick="saveDraft()">
+            <i class="fas fa-save"></i> 儲存草稿
+        </button>
+        <div id="last-saved" style="display: none;">
+            最近暫存於 <span id="last-saved-time"></span>
+        </div>
+    </div>
+
+    <!-- 圖片預覽模態框 -->
+    <div id="image-modal" class="modal">
+        <span class="close" onclick="closeImageModal()">&times;</span>
+        <img id="modal-image" class="modal-content">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

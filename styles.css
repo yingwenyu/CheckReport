@@ -1,0 +1,674 @@
+/* 基本樣式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1565C0;
+    --primary-light: #5e92f3;
+    --primary-dark: #003c8f;
+    --background-color: #F5F8FA;
+    --text-color: #333;
+    --error-color: #D32F2F;
+    --success-color: #2E7D32;
+    --border-color: #E0E0E0;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --card-radius: 8px;
+    --btn-radius: 4px;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Noto Sans TC', 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 頁首樣式 */
+header {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo i {
+    font-size: 2rem;
+    margin-right: 10px;
+    color: #FFC107;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 步驟進度條 */
+.stepper {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px 0;
+    position: relative;
+}
+
+.stepper::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--border-color);
+    z-index: 1;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    cursor: default;
+}
+
+.step.completed .step-number,
+.step.active .step-number {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.step.completed {
+    cursor: pointer;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 8px;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* 步驟圖標圖片樣式已移除 */
+
+.step-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* 主要內容區域 */
+main {
+    padding: 20px 0 80px;
+    min-height: calc(100vh - 70px);
+}
+
+.step-page {
+    display: none;
+}
+
+.step-page.active {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 卡片樣式 */
+.card {
+    background-color: white;
+    border-radius: var(--card-radius);
+    box-shadow: 0 2px 8px var(--shadow-color);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+/* 表單元素 */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.required {
+    color: var(--error-color);
+    margin-left: 2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--btn-radius);
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color var(--transition-speed);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.2);
+}
+
+.error input,
+.error select,
+.error textarea {
+    border-color: var(--error-color);
+}
+
+.error-message {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+/* 單選按鈕和複選框 */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.radio-label,
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.radio-label input,
+.checkbox-label input {
+    margin-right: 8px;
+}
+
+/* 條件式輸入 */
+.conditional-input {
+    margin-top: 12px;
+    padding-left: 24px;
+}
+
+/* 日期範圍選擇器 */
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-range input {
+    flex: 1;
+}
+
+/* 多選下拉選單 */
+.multi-select {
+    position: relative;
+}
+
+.selected-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.selected-item {
+    background-color: var(--primary-light);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+}
+
+.selected-item .remove {
+    margin-left: 6px;
+    cursor: pointer;
+}
+
+/* 字數計數器 */
+.char-count {
+    text-align: right;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+/* 檔案上傳 */
+.file-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-info {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.preview-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+}
+
+.preview-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remove-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* 按鈕樣式 */
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: var(--btn-radius);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn.secondary {
+    background-color: #E0E0E0;
+    color: var(--text-color);
+}
+
+.btn.secondary:hover {
+    background-color: #D0D0D0;
+}
+
+.btn i {
+    font-size: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* 查核項目卡片 */
+.inspection-item-card {
+    background-color: white;
+    border-radius: var(--card-radius);
+    box-shadow: 0 2px 8px var(--shadow-color);
+    padding: 16px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.inspection-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.inspection-item-title {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.inspection-item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.inspection-item-content {
+    display: none;
+}
+
+.inspection-item-card.expanded .inspection-item-content {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.inspection-item-field {
+    margin-bottom: 12px;
+}
+
+.inspection-item-field-label {
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.inspection-item-field-value {
+    color: #555;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background-color: #E3F2FD;
+    color: var(--primary-color);
+    padding: 4px 8px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+}
+
+/* 導航按鈕 */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+}
+
+/* 表格樣式 */
+.table-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border-color);
+}
+
+thead {
+    background-color: #F5F5F5;
+    position: sticky;
+    top: 0;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    font-weight: 500;
+    color: #555;
+}
+
+tbody tr:hover {
+    background-color: #F9F9F9;
+}
+
+.table-image-preview {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-actions button {
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    transition: color var(--transition-speed);
+}
+
+.table-actions button:hover {
+    color: var(--primary-color);
+}
+
+.table-actions .edit:hover {
+    color: #2196F3;
+}
+
+.table-actions .delete:hover {
+    color: var(--error-color);
+}
+
+/* 浮動儲存按鈕 */
+.floating-save {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#last-saved {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 8px 12px;
+    border-radius: var(--btn-radius);
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+/* 模態框 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 10% auto;
+    padding: 24px;
+    border-radius: var(--card-radius);
+    max-width: 500px;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: var(--success-color);
+    margin-bottom: 16px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#modal-image {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+/* 響應式設計 */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .radio-group,
+    .checkbox-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .date-range {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    table {
+        min-width: 800px;
+    }
+}
+
+/* 意見結果頁面樣式已移除 */
+
+@media (max-width: 768px) {
+    .stepper {
+        overflow-x: auto;
+        padding-bottom: 16px;
+    }
+    
+    .step {
+        min-width: 100px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .navigation-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* 輔助功能樣式 */
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 編輯模式樣式 */
+.edit-mode {
+    background-color: #E8F5FE;
+    transition: background-color 0.3s;
+}
+
+.edit-mode-highlight {
+    border: 2px solid var(--error-color);
+    border-radius: var(--card-radius);
+    padding: 8px;
+    margin: -8px;
+}
